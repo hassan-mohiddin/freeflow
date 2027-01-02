@@ -206,18 +206,18 @@ check_marketplace_locality() {
 	local check="marketplace-locality"
 	local ok=1
 	local claude_source
-	claude_source="$(json_get "$claude_marketplace" '.plugins[0].source')"
+	claude_source="$(json_get "$claude_marketplace" '.plugins[0].source.ref')"
 
 	# Codex installs the npm package: it loads no hooks from a plugin with a root Agent Plugins manifest, which the
 	# repository keeps for the other hosts and the npm package omits.
 	same_value "$check" "Codex marketplace source" "npm" "$(json_get "$codex_marketplace" '.plugins[0].source.source')" || ok=0
 	same_value "$check" "Codex marketplace npm package" "$(json_get "$package_json" '.name')" "$(json_get "$codex_marketplace" '.plugins[0].source.package')" || ok=0
-	same_value "$check" "Claude marketplace source" "./" "$claude_source" || ok=0
+	same_value "$check" "Claude marketplace source ref" "v$release_version" "$claude_source" || ok=0
 	same_value "$check" "Codex marketplace plugin name" "freeflow" "$(json_get "$codex_marketplace" '.plugins[0].name')" || ok=0
 	same_value "$check" "Claude marketplace plugin name" "freeflow" "$(json_get "$claude_marketplace" '.plugins[0].name')" || ok=0
 
 	if [ "$ok" = "1" ]; then
-		record_check "$check" "pass" "Codex installs the npm package and Claude the repository root."
+		record_check "$check" "pass" "Codex installs the npm package and Claude Code the release tag."
 	fi
 }
 
