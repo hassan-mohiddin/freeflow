@@ -141,6 +141,7 @@
 
 ### Fixed
 
+- A new Claude Code install gets the last released version. The marketplace entry pointed at the repository itself, so a new user got unreleased code under the last release's version number; it now names the release's tag.
 - On Codex, a claim on paths (`claim --paths`, `delegate open --writes`) lasts `delegation.claimHours` as the settings give it, as it already did on Claude Code; it always lasted 8 hours on Codex.
 - `delegate close --outcome accepted` accepts a review delegation on its reviewer's adjudicated report (the `reviews/R<n>-report.md` its brief names, with an `## Adjudication` section) instead of refusing it for having no return.md; `delegate check-return` and session status read that report as the return. A build delegation still needs its return.md.
 - The refusals for a missing input field (`delegate close`, `slice close`, `slice record`, `agreement close`, `checkpoint --delegation` and the start commands) say where the field goes: its line in the input, such as `Cue:`.
